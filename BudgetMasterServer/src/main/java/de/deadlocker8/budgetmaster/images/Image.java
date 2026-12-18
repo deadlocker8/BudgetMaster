@@ -3,8 +3,8 @@ package de.deadlocker8.budgetmaster.images;
 import com.google.gson.annotations.Expose;
 import de.deadlocker8.budgetmaster.icon.Icon;
 import de.deadlocker8.budgetmaster.utils.ProvidesID;
+import org.apache.commons.codec.binary.Base64;
 import org.apache.commons.lang3.ArrayUtils;
-import org.apache.tomcat.util.codec.binary.Base64;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
