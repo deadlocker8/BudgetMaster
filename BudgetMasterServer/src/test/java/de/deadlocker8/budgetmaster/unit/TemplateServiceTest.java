@@ -15,11 +15,11 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@ExtendWith(SpringExtension.class)
+@ExtendWith(MockitoExtension.class)
 @LocalizedTest
 class TemplateServiceTest
 {
@@ -90,9 +90,6 @@ class TemplateServiceTest
 		template.setCategory(CATEGORY_NONE);
 		template.setAccount(account);
 
-		Mockito.when(accountService.getRepository()).thenReturn(accountRepository);
-		Mockito.when(accountService.getSelectedAccountOrDefaultAsFallback()).thenReturn(ACCOUNT_SELECTED);
-
 		final Template expectedTemplate = new Template();
 		expectedTemplate.setCategory(CATEGORY_NONE);
 		expectedTemplate.setAccount(ACCOUNT_SELECTED);
@@ -138,9 +135,6 @@ class TemplateServiceTest
 		template.setAccount(account);
 		template.setTransferAccount(transferAccount);
 
-		Mockito.when(accountService.getRepository()).thenReturn(accountRepository);
-		Mockito.when(accountService.getSelectedAccountOrDefaultAsFallback()).thenReturn(ACCOUNT_SELECTED);
-
 		final Template expectedTemplate = new Template();
 		expectedTemplate.setCategory(CATEGORY_NONE);
 		expectedTemplate.setAccount(account);
@@ -155,9 +149,6 @@ class TemplateServiceTest
 	{
 		final Template template = new Template();
 		template.setCategory(CATEGORY_NONE);
-
-		Mockito.when(accountService.getRepository()).thenReturn(accountRepository);
-		Mockito.when(accountService.getSelectedAccountOrDefaultAsFallback()).thenReturn(ACCOUNT_SELECTED);
 
 		final Template expectedTemplate = new Template();
 		expectedTemplate.setCategory(CATEGORY_NONE);

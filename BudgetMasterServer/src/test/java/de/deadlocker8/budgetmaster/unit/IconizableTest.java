@@ -11,13 +11,13 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.Mockito;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@ExtendWith(SpringExtension.class)
+@ExtendWith(MockitoExtension.class)
 @LocalizedTest
 class IconizableTest
 {
@@ -37,7 +37,6 @@ class IconizableTest
 
 		final Icon icon = new Icon(null, null);
 
-		Mockito.when(accountService.findById(Mockito.any())).thenReturn(Optional.empty());
 		Mockito.when(iconService.getRepository()).thenReturn(iconRepository);
 		Mockito.when(iconService.createIconReference(null, null, null)).thenReturn(icon);
 
@@ -57,7 +56,6 @@ class IconizableTest
 		final String builtinIdentifier = "fas fa-icons";
 		final Icon icon = new Icon(builtinIdentifier);
 
-		Mockito.when(accountService.findById(Mockito.any())).thenReturn(Optional.empty());
 		Mockito.when(iconService.getRepository()).thenReturn(iconRepository);
 		Mockito.when(iconService.createIconReference(null, builtinIdentifier, null)).thenReturn(icon);
 

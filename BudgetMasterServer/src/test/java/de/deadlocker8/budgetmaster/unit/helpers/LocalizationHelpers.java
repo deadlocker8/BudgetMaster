@@ -3,15 +3,15 @@ package de.deadlocker8.budgetmaster.unit.helpers;
 import de.thecodelabs.utils.util.Localization;
 import de.thecodelabs.utils.util.localization.LocalizationMessageFormatter;
 import de.thecodelabs.utils.util.localization.formatter.JavaMessageFormatter;
-import org.springframework.test.context.TestContext;
-import org.springframework.test.context.support.AbstractTestExecutionListener;
+import org.junit.jupiter.api.extension.BeforeAllCallback;
+import org.junit.jupiter.api.extension.ExtensionContext;
 
 import java.util.Locale;
 
-public class LocalizationHelpers extends AbstractTestExecutionListener
+public class LocalizationHelpers implements BeforeAllCallback
 {
 	@Override
-	public void beforeTestClass(TestContext testContext) throws Exception
+	public void beforeAll(ExtensionContext context)
 	{
 		Localization.setDelegate(new Localization.LocalizationDelegate()
 		{

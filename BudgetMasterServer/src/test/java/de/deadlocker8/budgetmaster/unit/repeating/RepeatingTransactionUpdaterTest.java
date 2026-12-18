@@ -20,7 +20,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.Mockito;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -28,7 +28,7 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
-@ExtendWith(SpringExtension.class)
+@ExtendWith(MockitoExtension.class)
 @LocalizedTest
 class RepeatingTransactionUpdaterTest
 {
@@ -41,6 +41,10 @@ class RepeatingTransactionUpdaterTest
 	@Mock
 	private RepeatingOptionRepository repeatingOptionRepository;
 
+	private RepeatingOption REPEATING_OPTION_END_NEVER;
+	private RepeatingOption REPEATING_OPTION_END_DATE;
+	private RepeatingOption REPEATING_OPTION_END_AFTER_X_TIMES;
+
 	private Transaction TRANSACTION_1;
 	private Transaction TRANSACTION_2;
 	private Transaction TRANSACTION_3;
@@ -51,15 +55,15 @@ class RepeatingTransactionUpdaterTest
 	@BeforeEach
 	void beforeEach()
 	{
-		final RepeatingOption REPEATING_OPTION_END_NEVER = new RepeatingOption(LocalDate.of(2022, 12, 1),
+		REPEATING_OPTION_END_NEVER = new RepeatingOption(LocalDate.of(2022, 12, 1),
 				new RepeatingModifierDays(3),
 				new RepeatingEndNever());
 
-		final RepeatingOption REPEATING_OPTION_END_DATE = new RepeatingOption(LocalDate.of(2022, 10, 24),
+		REPEATING_OPTION_END_DATE = new RepeatingOption(LocalDate.of(2022, 10, 24),
 				new RepeatingModifierMonths(1),
 				new RepeatingEndDate(LocalDate.of(2023, 2, 15)));
 
-		final RepeatingOption REPEATING_OPTION_END_AFTER_X_TIMES = new RepeatingOption(LocalDate.of(2018, 4, 30),
+		REPEATING_OPTION_END_AFTER_X_TIMES = new RepeatingOption(LocalDate.of(2018, 4, 30),
 				new RepeatingModifierYears(1),
 				new RepeatingEndAfterXTimes(2));
 
@@ -86,7 +90,6 @@ class RepeatingTransactionUpdaterTest
 		TRANSACTION_3.setAccount(account);
 		TRANSACTION_3.setIsExpenditure(true);
 		TRANSACTION_3.setRepeatingOption(REPEATING_OPTION_END_AFTER_X_TIMES);
-		Mockito.when(transactionRepository.findAllByRepeatingOption(REPEATING_OPTION_END_DATE)).thenReturn(List.of(TRANSACTION_2, TRANSACTION_3));
 
 		TRANSACTION_4 = new Transaction();
 		TRANSACTION_4.setName("dolor");
@@ -94,7 +97,6 @@ class RepeatingTransactionUpdaterTest
 		TRANSACTION_4.setAccount(account);
 		TRANSACTION_4.setIsExpenditure(true);
 		TRANSACTION_4.setRepeatingOption(REPEATING_OPTION_END_AFTER_X_TIMES);
-		Mockito.when(transactionRepository.findAllByRepeatingOption(REPEATING_OPTION_END_AFTER_X_TIMES)).thenReturn(List.of(TRANSACTION_4));
 
 		Mockito.when(transactionService.getRepository()).thenReturn(transactionRepository);
 		Mockito.when(repeatingOptionRepository.findAllByOrderByStartDateAsc()).thenReturn(List.of(REPEATING_OPTION_END_NEVER, REPEATING_OPTION_END_DATE, REPEATING_OPTION_END_AFTER_X_TIMES));
@@ -104,6 +106,8 @@ class RepeatingTransactionUpdaterTest
 	@Test
 	void test_getActiveRepeatingTransactionsAfter()
 	{
+		Mockito.when(transactionRepository.findAllByRepeatingOption(REPEATING_OPTION_END_DATE)).thenReturn(List.of(TRANSACTION_2, TRANSACTION_3));
+
 		assertThat(repeatingTransactionUpdater.getActiveRepeatingTransactionsAfter(LocalDate.of(2023, 1, 20)))
 				.containsExactly(TRANSACTION_1, TRANSACTION_2);
 	}
@@ -111,6 +115,9 @@ class RepeatingTransactionUpdaterTest
 	@Test
 	void test_getActiveRepeatingTransactionsAfter_2()
 	{
+		Mockito.when(transactionRepository.findAllByRepeatingOption(REPEATING_OPTION_END_DATE)).thenReturn(List.of(TRANSACTION_2, TRANSACTION_3));
+		Mockito.when(transactionRepository.findAllByRepeatingOption(REPEATING_OPTION_END_AFTER_X_TIMES)).thenReturn(List.of(TRANSACTION_4));
+
 		assertThat(repeatingTransactionUpdater.getActiveRepeatingTransactionsAfter(LocalDate.of(2017, 1, 20)))
 				.containsExactly(TRANSACTION_1, TRANSACTION_2, TRANSACTION_4);
 	}

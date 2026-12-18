@@ -18,7 +18,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDate;
 
@@ -26,7 +26,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 
-@ExtendWith(SpringExtension.class)
+@ExtendWith(MockitoExtension.class)
 @LocalizedTest
 class TransactionImportServiceTest
 {
@@ -134,7 +134,6 @@ class TransactionImportServiceTest
 		final Settings settings = new Settings();
 		settings.setLanguage(LanguageType.ENGLISH);
 		Mockito.when(settingsService.getSettings()).thenReturn(settings);
-		Mockito.when(categoryService.findByType(CategoryType.NONE)).thenReturn(CATEGORY_NONE);
 
 		assertThatThrownBy(() -> transactionImportService.createCsvTransactionFromCsvRow(csvRow, csvColumnSettings, 0))
 				.isInstanceOf(CsvTransactionParseException.class)
@@ -150,7 +149,6 @@ class TransactionImportServiceTest
 		final Settings settings = new Settings();
 		settings.setLanguage(LanguageType.ENGLISH);
 		Mockito.when(settingsService.getSettings()).thenReturn(settings);
-		Mockito.when(categoryService.findByType(CategoryType.NONE)).thenReturn(CATEGORY_NONE);
 
 		assertThatThrownBy(() -> transactionImportService.createCsvTransactionFromCsvRow(csvRow, csvColumnSettings, 0))
 				.isInstanceOf(CsvTransactionParseException.class)

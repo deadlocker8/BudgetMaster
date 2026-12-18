@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.Mockito;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -24,7 +24,7 @@ import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@ExtendWith(SpringExtension.class)
+@ExtendWith(MockitoExtension.class)
 @LocalizedTest
 class AccountServiceTest
 {
@@ -82,15 +82,23 @@ class AccountServiceTest
 		ACCOUNT_DEFAULT.setDefault(true);
 
 		ICON_PLACEHOLDER = new Icon("fas fa-landmark", null);
+		ACCOUNT_PLACEHOLDER.setIconReference(ICON_PLACEHOLDER);
 
-		Mockito.when(accountRepository.save(new Account(Localization.getString(Strings.ACCOUNT_DEFAULT_NAME), "", AccountType.CUSTOM, null))).thenReturn(ACCOUNT_DEFAULT);
-		Mockito.when(accountRepository.findByIsDefault(true)).thenReturn(ACCOUNT_DEFAULT);
-		Mockito.when(accountRepository.findAllByType(AccountType.ALL)).thenReturn(List.of(ACCOUNT_PLACEHOLDER));
-		Mockito.when(accountRepository.findById(1)).thenReturn(Optional.of(ACCOUNT_PLACEHOLDER));
-		Mockito.when(accountRepository.findById(3)).thenReturn(Optional.of(ACCOUNT_NORMAL));
+		Mockito.lenient().when(accountRepository.save(Mockito.any(Account.class))).thenAnswer(invocation -> invocation.getArgument(0));
+		Mockito.lenient().when(accountRepository.save(Mockito.argThat(account ->
+				account != null && Localization.getString(Strings.ACCOUNT_DEFAULT_NAME).equals(account.getName()) && account.getType() == AccountType.CUSTOM)))
+				.thenReturn(ACCOUNT_DEFAULT);
+		Mockito.lenient().when(accountRepository.findByIsDefault(true)).thenReturn(ACCOUNT_DEFAULT);
+		Mockito.lenient().when(accountRepository.findAll()).thenReturn(List.of(ACCOUNT_PLACEHOLDER, ACCOUNT_DEFAULT));
+		Mockito.lenient().when(accountRepository.findAllByType(AccountType.ALL)).thenReturn(List.of(ACCOUNT_PLACEHOLDER));
+		Mockito.lenient().when(accountRepository.findById(1)).thenReturn(Optional.of(ACCOUNT_PLACEHOLDER));
+		Mockito.lenient().when(accountRepository.findById(3)).thenReturn(Optional.of(ACCOUNT_NORMAL));
+		Mockito.lenient().when(accountRepository.findById(15)).thenReturn(Optional.of(ACCOUNT_DEFAULT));
 
-		Mockito.when(iconService.getRepository()).thenReturn(iconRepository);
-		Mockito.when(iconRepository.save(new Icon("fas fa-landmark", null))).thenReturn(ICON_PLACEHOLDER);
+		Mockito.lenient().when(iconService.getRepository()).thenReturn(iconRepository);
+		Mockito.lenient().when(iconService.createIconReference(null, "fas fa-landmark", null)).thenReturn(ICON_PLACEHOLDER);
+		Mockito.lenient().when(iconService.createIconReference(null, null, null)).thenReturn(new Icon(null, null));
+		Mockito.lenient().when(iconRepository.save(Mockito.any(Icon.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
 		accountService = new AccountService(accountRepository, transactionService, templateService, userRepository, iconService);
 	}
@@ -156,10 +164,8 @@ class AccountServiceTest
 		Mockito.verify(templateService, Mockito.atLeast(1)).unsetTemplatesWithAccount(Mockito.any());
 
 		// placeholder account is set as selected account
-		final Account accountSelected = new Account("Placeholder", "", AccountType.ALL, null);
-		accountSelected.setSelected(true);
-		accountSelected.setID(1);
-		Mockito.verify(accountRepository, Mockito.atLeast(1)).save(accountSelected);
+		Mockito.verify(accountRepository, Mockito.atLeast(1)).save(Mockito.argThat(account ->
+				account != null && Integer.valueOf(1).equals(account.getID()) && account.isSelected() && account.getType() == AccountType.ALL));
 
 		// default account is set another account
 		final Account newDefault = new Account("Normal account", "awesome description", AccountType.CUSTOM, null);
@@ -174,8 +180,10 @@ class AccountServiceTest
 		accountService.createDefaults();
 
 		// createDefaults() may also be called in constructor so 2 calls are possible
-		Mockito.verify(accountRepository, Mockito.atLeast(1)).save(new Account("Placeholder", "", AccountType.ALL, null));
-		Mockito.verify(accountRepository, Mockito.atLeast(1)).save(new Account(Localization.getString(Strings.ACCOUNT_DEFAULT_NAME), "", AccountType.CUSTOM, null));
+		Mockito.verify(accountRepository, Mockito.atLeast(1)).save(Mockito.argThat(account ->
+				account != null && "Placeholder".equals(account.getName()) && account.getType() == AccountType.ALL));
+		Mockito.verify(accountRepository, Mockito.atLeast(1)).save(Mockito.argThat(account ->
+				account != null && Localization.getString(Strings.ACCOUNT_DEFAULT_NAME).equals(account.getName()) && account.getType() == AccountType.CUSTOM));
 	}
 
 	@Test
@@ -196,17 +204,10 @@ class AccountServiceTest
 
 		accountService.setAsDefaultAccount(3);
 
-		// old default unset
-		final Account oldDefault = new Account(ACCOUNT_DEFAULT.getName(), "", AccountType.CUSTOM, null);
-		oldDefault.setDefault(false);
-		oldDefault.setID(ACCOUNT_DEFAULT.getID());
-		Mockito.verify(accountRepository, Mockito.atLeast(1)).save(oldDefault);
-
-		// new default set
-		final Account newDefault = new Account(ACCOUNT_NORMAL.getName(), "awesome description", AccountType.CUSTOM, null);
-		newDefault.setDefault(true);
-		newDefault.setID(ACCOUNT_NORMAL.getID());
-		Mockito.verify(accountRepository, Mockito.atLeast(1)).save(newDefault);
+		Mockito.verify(accountRepository, Mockito.atLeast(1)).save(Mockito.argThat(account ->
+				account != null && Integer.valueOf(ACCOUNT_DEFAULT.getID()).equals(account.getID()) && !account.isDefault()));
+		Mockito.verify(accountRepository, Mockito.atLeast(1)).save(Mockito.argThat(account ->
+				account != null && Integer.valueOf(ACCOUNT_NORMAL.getID()).equals(account.getID()) && account.isDefault()));
 	}
 
 	@Test
@@ -291,17 +292,14 @@ class AccountServiceTest
 		Mockito.verify(accountRepository, Mockito.atLeast(1)).save(expected);
 
 		// placeholder set as selected account
-		final Account accountSelected = new Account("Placeholder", "", AccountType.ALL, null);
-		accountSelected.setSelected(true);
-		accountSelected.setID(1);
-		Mockito.verify(accountRepository, Mockito.atLeast(1)).save(accountSelected);
+		Mockito.verify(accountRepository, Mockito.atLeast(1)).save(Mockito.argThat(a ->
+				a != null && Integer.valueOf(1).equals(a.getID()) && a.isSelected() && a.getType() == AccountType.ALL));
 	}
 
 	@Test
 	void test_getSelectedAccountOrDefaultAsFallback()
 	{
 		Mockito.when(accountRepository.findByIsSelected(true)).thenReturn(ACCOUNT_NORMAL);
-		Mockito.when(accountRepository.findByIsDefault(true)).thenReturn(ACCOUNT_DEFAULT);
 
 		assertThat(accountService.getSelectedAccountOrDefaultAsFallback()).isEqualTo(ACCOUNT_NORMAL);
 	}

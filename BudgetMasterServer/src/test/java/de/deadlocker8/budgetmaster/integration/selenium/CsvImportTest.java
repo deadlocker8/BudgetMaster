@@ -497,7 +497,7 @@ class CsvImportTest extends SeleniumTestBase
 		row.findElement(By.className("edit-transaction-button")).click();
 
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
-		final By locator = By.xpath("//div[contains(@class, 'edit-transaction-button')]//a[contains(text(),'template')]");
+		final By locator = By.xpath("//a[contains(text(),'From template')]");
 		wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
 		row.findElement(locator).click();
 
