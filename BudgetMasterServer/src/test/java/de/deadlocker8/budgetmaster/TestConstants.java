@@ -7,5 +7,5 @@ public class TestConstants
 		// empty
 	}
 
-	public static final String POSTGRES_VERSION = "postgres:18.1";
+	public static final String POSTGRES_VERSION = "postgres:19.0";
 }
