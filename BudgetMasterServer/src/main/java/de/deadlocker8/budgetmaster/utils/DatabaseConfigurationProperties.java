@@ -6,10 +6,13 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import org.springframework.stereotype.Component;
+
 import java.text.MessageFormat;
 import java.util.ArrayList;
 import java.util.List;
 
+@Component
 @ConfigurationProperties(prefix = "budgetmaster.database")
 public class DatabaseConfigurationProperties
 {
