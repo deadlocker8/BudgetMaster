@@ -222,6 +222,10 @@
                     <@header.buttonFlat url='/transactionImport/' + index + '/undoSkip' isDataUrl=true icon='do_disturb_off' localizationKey='' classes="no-padding text-default button-request-transaction-import-undo-skip" datasetIndex=index/>
                 <#else>
                     <@header.buttonSubmit name='action' icon='save' localizationKey='' classes='text-white' form='newTransactionInPlace_${index}'/>&nbsp;
+                    <a href="<@s.url '/transactionImport/' + index + '/newFromTemplate'/>" class="waves-effect waves-light btn background-blue text-white">
+                        ${locale.getString("title.transaction.new.from.template")}
+                    </a>
+
                     <div class="fixed-action-btn edit-transaction-button">
                         <a class="btn-floating btn-flat waves-effect waves-light no-padding text-default edit-transaction-button-link">
                             <i class="material-icons text-default">edit</i>
@@ -234,10 +238,6 @@
                             <li>
                                 <a href="<@s.url '/transactionImport/' + index + '/newTransaction/transfer'/>" class="btn-floating btn mobile-fab-tip no-wrap">${locale.getString("title.transaction.new", locale.getString("title.transaction.new.transfer"))}</a>
                                 <a href="<@s.url '/transactionImport/' + index + '/newTransaction/transfer'/>" class="btn-floating btn background-green-dark"><i class="material-icons">swap_horiz</i></a>
-                            </li>
-                            <li>
-                                <a href="<@s.url '/transactionImport/' + index + '/newFromTemplate'/>" class="btn-floating btn mobile-fab-tip no-wrap">${locale.getString("title.transaction.new", locale.getString("title.transaction.new.from.template"))}</a>
-                                <a href="<@s.url '/transactionImport/' + index + '/newFromTemplate'/>" class="btn-floating btn background-blue-baby"><i class="material-icons">file_copy</i></a>
                             </li>
                         </ul>
                     </div>

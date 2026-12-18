@@ -30,10 +30,14 @@ $(document).ready(function()
             },
             {
                 width: '10%',
-                targets: [0, 1, 2, 6]
+                targets: [0, 1, 2]
             },
             {
-                width: '25%',
+                width: '20%',
+                targets: 6
+            },
+            {
+                width: '20%',
                 targets: [3, 4]
             }
         ],
