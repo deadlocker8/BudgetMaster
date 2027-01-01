@@ -327,7 +327,7 @@ class AccountServiceTest
 	{
 		Mockito.when(accountRepository.findAllByTypeOrderByNameAsc(AccountType.CUSTOM)).thenReturn(List.of());
 
-		final AccountsFilterConfiguration filterConfiguration = new AccountsFilterConfiguration(true, true, true, true, true, "", "");
+		final AccountsFilterConfiguration filterConfiguration = new AccountsFilterConfiguration(true, true, true, true, true, true, true, "", "");
 		assertThat(accountService.getFilteredEntitiesAsc(filterConfiguration)).isEmpty();
 	}
 
@@ -343,7 +343,7 @@ class AccountServiceTest
 
 		Mockito.when(accountRepository.findAllByTypeOrderByNameAsc(AccountType.CUSTOM)).thenReturn(accounts);
 
-		final AccountsFilterConfiguration filterConfiguration = new AccountsFilterConfiguration(true, true, true, true, true, "", "");
+		final AccountsFilterConfiguration filterConfiguration = new AccountsFilterConfiguration(true, true, true, true, true, true, true, "", "");
 		assertThat(accountService.getFilteredEntitiesAsc(filterConfiguration))
 				.containsExactly(ACCOUNT_NORMAL_3, ACCOUNT_HIDDEN, ACCOUNT_NORMAL, ACCOUNT_NORMAL_2, ACCOUNT_READONLY);
 	}
@@ -360,7 +360,7 @@ class AccountServiceTest
 
 		Mockito.when(accountRepository.findAllByTypeOrderByNameAsc(AccountType.CUSTOM)).thenReturn(accounts);
 
-		final AccountsFilterConfiguration filterConfiguration = new AccountsFilterConfiguration(true, false, false, true, true, "", "");
+		final AccountsFilterConfiguration filterConfiguration = new AccountsFilterConfiguration(true, false, false, true, true, true, true, "", "");
 		assertThat(accountService.getFilteredEntitiesAsc(filterConfiguration))
 				.containsExactly(ACCOUNT_NORMAL_3, ACCOUNT_NORMAL, ACCOUNT_NORMAL_2);
 	}
@@ -377,7 +377,7 @@ class AccountServiceTest
 
 		Mockito.when(accountRepository.findAllByTypeOrderByNameAsc(AccountType.CUSTOM)).thenReturn(accounts);
 
-		final AccountsFilterConfiguration filterConfiguration = new AccountsFilterConfiguration(false, true, false, true, true, "", "");
+		final AccountsFilterConfiguration filterConfiguration = new AccountsFilterConfiguration(false, true, false, true, true, true, true, "", "");
 		assertThat(accountService.getFilteredEntitiesAsc(filterConfiguration))
 				.containsExactly(ACCOUNT_READONLY);
 	}
@@ -394,7 +394,7 @@ class AccountServiceTest
 
 		Mockito.when(accountRepository.findAllByTypeOrderByNameAsc(AccountType.CUSTOM)).thenReturn(accounts);
 
-		final AccountsFilterConfiguration filterConfiguration = new AccountsFilterConfiguration(false, false, true, true, true, "", "");
+		final AccountsFilterConfiguration filterConfiguration = new AccountsFilterConfiguration(false, false, true, true, true, true, true, "", "");
 		assertThat(accountService.getFilteredEntitiesAsc(filterConfiguration))
 				.containsExactly(ACCOUNT_HIDDEN);
 	}
@@ -411,7 +411,7 @@ class AccountServiceTest
 
 		Mockito.when(accountRepository.findAllByTypeOrderByNameAsc(AccountType.CUSTOM)).thenReturn(accounts);
 
-		final AccountsFilterConfiguration filterConfiguration = new AccountsFilterConfiguration(true, true, true, true, false, "", "");
+		final AccountsFilterConfiguration filterConfiguration = new AccountsFilterConfiguration(true, true, true, true, false, true, true, "", "");
 		assertThat(accountService.getFilteredEntitiesAsc(filterConfiguration))
 				.containsExactly(ACCOUNT_NORMAL_2);
 	}
@@ -428,7 +428,7 @@ class AccountServiceTest
 
 		Mockito.when(accountRepository.findAllByTypeOrderByNameAsc(AccountType.CUSTOM)).thenReturn(accounts);
 
-		final AccountsFilterConfiguration filterConfiguration = new AccountsFilterConfiguration(true, true, true, false, true, "", "");
+		final AccountsFilterConfiguration filterConfiguration = new AccountsFilterConfiguration(true, true, true, false, true, true, true, "", "");
 		assertThat(accountService.getFilteredEntitiesAsc(filterConfiguration))
 				.containsExactly(ACCOUNT_NORMAL_3, ACCOUNT_HIDDEN, ACCOUNT_NORMAL, ACCOUNT_READONLY);
 	}
@@ -445,7 +445,7 @@ class AccountServiceTest
 
 		Mockito.when(accountRepository.findAllByTypeOrderByNameAsc(AccountType.CUSTOM)).thenReturn(accounts);
 
-		final AccountsFilterConfiguration filterConfiguration = new AccountsFilterConfiguration(true, true, true, false, false, "", "");
+		final AccountsFilterConfiguration filterConfiguration = new AccountsFilterConfiguration(true, true, true, false, false, true, true, "", "");
 		assertThat(accountService.getFilteredEntitiesAsc(filterConfiguration))
 				.isEmpty();
 	}
@@ -462,7 +462,7 @@ class AccountServiceTest
 
 		Mockito.when(accountRepository.findAllByTypeOrderByNameAsc(AccountType.CUSTOM)).thenReturn(accounts);
 
-		final AccountsFilterConfiguration filterConfiguration = new AccountsFilterConfiguration(true, true, true, true, true, "123", "");
+		final AccountsFilterConfiguration filterConfiguration = new AccountsFilterConfiguration(true, true, true, true, true, true, true, "123", "");
 		assertThat(accountService.getFilteredEntitiesAsc(filterConfiguration))
 				.containsExactly(ACCOUNT_NORMAL_3);
 	}
@@ -479,7 +479,7 @@ class AccountServiceTest
 
 		Mockito.when(accountRepository.findAllByTypeOrderByNameAsc(AccountType.CUSTOM)).thenReturn(accounts);
 
-		final AccountsFilterConfiguration filterConfiguration = new AccountsFilterConfiguration(true, true, true, true, true, "", "awesome");
+		final AccountsFilterConfiguration filterConfiguration = new AccountsFilterConfiguration(true, true, true, true, true, true, true, "", "awesome");
 		assertThat(accountService.getFilteredEntitiesAsc(filterConfiguration))
 				.containsExactly(ACCOUNT_NORMAL);
 	}

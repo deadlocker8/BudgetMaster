@@ -52,6 +52,21 @@
                                             </div>
                                         </th>
                                         <th>
+                                            <div>${locale.getString("account.new.label.startDate")}</div>
+                                            <div>
+                                                <label>
+                                                    <input type="checkbox" name="includeWithStartDate" <#if accountsFilterConfiguration?? && accountsFilterConfiguration.includeWithStartDate>checked</#if>/>
+                                                    <span><i class="fas fa-calendar-day placeholder-icon-right"></i>${locale.getString("account.label.endDate.with")}</span>
+                                                </label>
+                                            </div>
+                                            <div>
+                                                <label>
+                                                    <input type="checkbox" name="includeWithoutStartDate" <#if accountsFilterConfiguration?? && accountsFilterConfiguration.includeWithoutStartDate>checked</#if>/>
+                                                    <span><i class="fas fa-calendar-xmark placeholder-icon-right"></i>${locale.getString("account.label.endDate.without")}</span>
+                                                </label>
+                                            </div>
+                                        </th>
+                                        <th>
                                             <div>${locale.getString("account.new.label.endDate")}</div>
                                             <div>
                                                 <label>
@@ -100,6 +115,13 @@
                                                 <#else>
                                                     <a href="<@s.url '/accounts/${account.getID()?c}/setAsDefault'/>" class="btn-flat no-padding text-default tooltipped" data-position="left" data-tooltip="${locale.getString("account.tooltip.default")}"><i class="material-icons left"><#if account.isDefault()>star<#else>star_border</#if></i></a>
                                                     <i class="fas fa-edit placeholder-icon-right"></i>
+                                                </#if>
+                                            </td>
+                                            <td>
+                                                <#if account.getStartDate()??>
+                                                    <i class="fas fa-calendar-day placeholder-icon-right"></i> ${dateService.getDateStringNormal(account.getStartDate())}
+                                                <#else>
+                                                    <div class="placeholder-icon"></div>
                                                 </#if>
                                             </td>
                                             <td>

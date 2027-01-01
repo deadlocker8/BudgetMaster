@@ -18,10 +18,12 @@ public class AccountsFilterConfiguration
 	private boolean includeHidden;
 	private boolean includeWithEndDate;
 	private boolean includeWithoutEndDate;
+	private boolean includeWithStartDate;
+	private boolean includeWithoutStartDate;
 	private String name;
 	private String description;
 
-	public static final AccountsFilterConfiguration DEFAULT = new AccountsFilterConfiguration(true, true, false, true, true, "", "");
+	public static final AccountsFilterConfiguration DEFAULT = new AccountsFilterConfiguration(true, true, false, true, true, true, true, "", "");
 
 	public List<AccountState> getIncludedStates()
 	{
