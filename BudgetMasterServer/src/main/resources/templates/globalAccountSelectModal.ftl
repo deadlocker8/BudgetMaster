@@ -5,7 +5,7 @@
 
 <@header.globals/>
 
-<div id="modalGlobalAccountSelect" class="modal modal-fixed-footer background-color-light">
+<div id="modalGlobalAccountSelect" class="modal modal-fixed-footer background-color-light" xmlns="http://www.w3.org/1999/html">
     <div class="modal-content">
         <div class="row no-margin-bottom">
             <div class="col s12">
@@ -60,6 +60,32 @@
                                     <#else>
                                         <div class="global-account-select-option-balance ${greenTextColor}">${currencyService.getCurrencyString(accountBudget)}</div>
                                     </#if>
+                                    <div class="global-account-select-option-details">
+                                        <span>
+                                            <i class="fas fa-calendar-day"></i>
+                                            <#if account.getStartDate()??>
+                                                ${dateService.getDateStringNormal(account.getStartDate())}
+                                            <#else>
+                                                -
+                                            </#if>
+                                        </span>
+                                        <span>
+                                            <i class="fas fa-bell"></i>
+                                            <#if account.getEndDate()??>
+                                                ${dateService.getDateStringNormal(account.getEndDate())}
+                                            <#else>
+                                                -
+                                            </#if>
+                                        </span>
+                                        <span>
+                                            <i class="fas fa-percent"></i>
+                                            <#if account.getInterestRate()??>
+                                                ${helpers.getInterestRateString(account.getInterestRate())}
+                                            <#else>
+                                                -
+                                            </#if>
+                                        </span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
