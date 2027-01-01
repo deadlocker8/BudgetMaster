@@ -39,6 +39,7 @@ public class AccountConverter implements Converter<Account, BackupAccount_v12>
 
 		account.setStartDate(parseDate(backupAccount.getStartDate()));
 		account.setEndDate(parseDate(backupAccount.getEndDate()));
+		account.setInterestRate(backupAccount.getInterestRate());
 
 		return account;
 	}
@@ -60,6 +61,7 @@ public class AccountConverter implements Converter<Account, BackupAccount_v12>
 
 		account.setStartDate(formatDate(internalAccount.getStartDate()));
 		account.setEndDate(formatDate(internalAccount.getEndDate()));
+		account.setInterestRate(internalAccount.getInterestRate());
 
 		final Icon icon = internalAccount.getIconReference();
 		if(icon != null)

@@ -15,13 +15,14 @@ public class BackupAccount_v12
 	private Integer iconReferenceID;
 	private String startDate;
 	private String endDate;
+	private Double interestRate;
 
 	public BackupAccount_v12()
 	{
 		// for GSON
 	}
 
-	public BackupAccount_v12(Integer ID, String name, String description, AccountState accountState, AccountType type, Integer iconReferenceID, String startDate, String endDate)
+	public BackupAccount_v12(Integer ID, String name, String description, AccountState accountState, AccountType type, Integer iconReferenceID, String startDate, String endDate, Double interestRate)
 	{
 		this.ID = ID;
 		this.name = name;
@@ -31,6 +32,7 @@ public class BackupAccount_v12
 		this.iconReferenceID = iconReferenceID;
 		this.startDate = startDate;
 		this.endDate = endDate;
+		this.interestRate = interestRate;
 	}
 
 	public Integer getID()
@@ -113,6 +115,16 @@ public class BackupAccount_v12
 		this.endDate = endDate;
 	}
 
+	public Double getInterestRate()
+	{
+		return interestRate;
+	}
+
+	public void setInterestRate(Double interestRate)
+	{
+		this.interestRate = interestRate;
+	}
+
 	@Override
 	public boolean equals(Object o)
 	{
@@ -126,13 +138,14 @@ public class BackupAccount_v12
 				type == that.type &&
 				Objects.equals(iconReferenceID, that.iconReferenceID) &&
 				Objects.equals(startDate, that.startDate) &&
-				Objects.equals(endDate, that.endDate);
+				Objects.equals(endDate, that.endDate) &&
+				Objects.equals(interestRate, that.interestRate);
 	}
 
 	@Override
 	public int hashCode()
 	{
-		return Objects.hash(ID, name, description, accountState, type, iconReferenceID, startDate, endDate);
+		return Objects.hash(ID, name, description, accountState, type, iconReferenceID, startDate, endDate, interestRate);
 	}
 
 	@Override
@@ -147,6 +160,7 @@ public class BackupAccount_v12
 				", iconReferenceID=" + iconReferenceID +
 				", startDate=" + startDate +
 				", endDate=" + endDate +
+				", interestRate=" + interestRate +
 				'}';
 	}
 }

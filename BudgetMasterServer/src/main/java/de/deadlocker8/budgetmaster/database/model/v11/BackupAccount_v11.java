@@ -143,6 +143,6 @@ public class BackupAccount_v11 implements Upgradeable<BackupAccount_v12>
 	@Override
 	public BackupAccount_v12 upgrade(List<BackupInfo> backupInfoItems)
 	{
-		return new BackupAccount_v12(ID, name, description, accountState, type, iconReferenceID, null, endDate);
+		return new BackupAccount_v12(ID, name, description, accountState, type, iconReferenceID, null, endDate, null);
 	}
 }
