@@ -67,7 +67,7 @@ class DatabaseParser_v11_convertToInternalTest
 		{
 			String json = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource("DatabaseParser_v11Test.json").toURI())));
 			DatabaseParser_v11 importer = new DatabaseParser_v11(json);
-			InternalDatabase database = importer.parseDatabaseFromJSON().convertToInternal();
+			InternalDatabase database = importer.parseDatabaseFromJSON().upgrade().convertToInternal();
 
 			final Chart chart = new Chart("The best chart", "/* This list will be dynamically filled with all the transactions between\r\n* the start and and date you select on the \"Show Chart\" page\r\n* and filtered according to your specified filter.\r\n* An example entry for this list and tutorial about how to create custom charts ca be found in the BudgetMaster wiki:\r\n* https://github.com/deadlocker8/BudgetMaster/wiki/How-to-create-custom-charts\r\n*/\r\nvar transactionData \u003d [];\r\n\r\n// Prepare your chart settings here (mandatory)\r\nvar plotlyData \u003d [{\r\n    x: [],\r\n    y: [],\r\n    type: \u0027bar\u0027\r\n}];\r\n\r\n// Add your Plotly layout settings here (optional)\r\nvar plotlyLayout \u003d {};\r\n\r\n// Add your Plotly configuration settings here (optional)\r\nvar plotlyConfig \u003d {\r\n    showSendToCloud: false,\r\n    displaylogo: false,\r\n    showLink: false,\r\n    responsive: true\r\n};\r\n\r\n// Don\u0027t touch this line\r\nPlotly.newPlot(\"containerID\", plotlyData, plotlyLayout, plotlyConfig);\r\n", ChartType.CUSTOM, 7, ChartDisplayType.CUSTOM, ChartGroupType.NONE, null);
 			chart.setID(9);
@@ -88,7 +88,7 @@ class DatabaseParser_v11_convertToInternalTest
 		{
 			String json = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource("DatabaseParser_v11Test.json").toURI())));
 			DatabaseParser_v11 importer = new DatabaseParser_v11(json);
-			InternalDatabase database = importer.parseDatabaseFromJSON().convertToInternal();
+			InternalDatabase database = importer.parseDatabaseFromJSON().upgrade().convertToInternal();
 
 			final Icon icon = new Icon("fas fa-icons");
 			icon.setID(2);
@@ -113,7 +113,7 @@ class DatabaseParser_v11_convertToInternalTest
 		{
 			String json = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource("DatabaseParser_v11Test.json").toURI())));
 			DatabaseParser_v11 importer = new DatabaseParser_v11(json);
-			InternalDatabase database = importer.parseDatabaseFromJSON().convertToInternal();
+			InternalDatabase database = importer.parseDatabaseFromJSON().upgrade().convertToInternal();
 
 			final Image accountImage = new Image(new Byte[0], "awesomeIcon.png", ImageFileExtension.PNG);
 			accountImage.setID(1);
@@ -145,7 +145,7 @@ class DatabaseParser_v11_convertToInternalTest
 		{
 			String json = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource("DatabaseParser_v11Test.json").toURI())));
 			DatabaseParser_v11 importer = new DatabaseParser_v11(json);
-			InternalDatabase database = importer.parseDatabaseFromJSON().convertToInternal();
+			InternalDatabase database = importer.parseDatabaseFromJSON().upgrade().convertToInternal();
 
 			final Image image = new Image(new Byte[0], "awesomeIcon.png", ImageFileExtension.PNG);
 			image.setID(1);
@@ -169,7 +169,7 @@ class DatabaseParser_v11_convertToInternalTest
 		{
 			String json = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource("DatabaseParser_v11Test.json").toURI())));
 			DatabaseParser_v11 importer = new DatabaseParser_v11(json);
-			InternalDatabase database = importer.parseDatabaseFromJSON().convertToInternal();
+			InternalDatabase database = importer.parseDatabaseFromJSON().upgrade().convertToInternal();
 
 			final Image templateImage = new Image(new Byte[0], "awesomeIcon.png", ImageFileExtension.PNG);
 			templateImage.setID(1);
@@ -204,7 +204,7 @@ class DatabaseParser_v11_convertToInternalTest
 		{
 			String json = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource("DatabaseParser_v11Test.json").toURI())));
 			DatabaseParser_v11 importer = new DatabaseParser_v11(json);
-			InternalDatabase database = importer.parseDatabaseFromJSON().convertToInternal();
+			InternalDatabase database = importer.parseDatabaseFromJSON().upgrade().convertToInternal();
 
 			Account account1 = new Account("Default", "", AccountType.CUSTOM, null);
 			account1.setID(2);
@@ -320,7 +320,7 @@ class DatabaseParser_v11_convertToInternalTest
 	{
 		String json = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource("DatabaseParser_v11Test.json").toURI())));
 		DatabaseParser_v11 importer = new DatabaseParser_v11(json);
-		InternalDatabase database = importer.parseDatabaseFromJSON().convertToInternal();
+		InternalDatabase database = importer.parseDatabaseFromJSON().upgrade().convertToInternal();
 
 		final Image image = new Image(new Byte[0], "awesomeIcon.png", ImageFileExtension.PNG);
 		image.setID(1);
@@ -345,7 +345,7 @@ class DatabaseParser_v11_convertToInternalTest
 	{
 		String json = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource("DatabaseParser_v11Test.json").toURI())));
 		DatabaseParser_v11 importer = new DatabaseParser_v11(json);
-		InternalDatabase database = importer.parseDatabaseFromJSON().convertToInternal();
+		InternalDatabase database = importer.parseDatabaseFromJSON().upgrade().convertToInternal();
 
 		final TransactionNameKeyword keyword1 = new TransactionNameKeyword("income");
 		final TransactionNameKeyword keyword2 = new TransactionNameKeyword("xyz");
@@ -360,7 +360,7 @@ class DatabaseParser_v11_convertToInternalTest
 	{
 		String json = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource("DatabaseParser_v11Test.json").toURI())));
 		DatabaseParser_v11 importer = new DatabaseParser_v11(json);
-		InternalDatabase database = importer.parseDatabaseFromJSON().convertToInternal();
+		InternalDatabase database = importer.parseDatabaseFromJSON().upgrade().convertToInternal();
 
 		final CsvImportSettings expectedSettings = new CsvImportSettings();
 		expectedSettings.setSeparatorChar(";");

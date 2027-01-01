@@ -2,15 +2,17 @@ package de.deadlocker8.budgetmaster.database.model.converter;
 
 import de.deadlocker8.budgetmaster.accounts.Account;
 import de.deadlocker8.budgetmaster.database.model.Converter;
-import de.deadlocker8.budgetmaster.database.model.v11.BackupAccount_v11;
+import de.deadlocker8.budgetmaster.database.model.v12.BackupAccount_v12;
 import de.deadlocker8.budgetmaster.icon.Icon;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-public class AccountConverter implements Converter<Account, BackupAccount_v11>
+public class AccountConverter implements Converter<Account, BackupAccount_v12>
 {
+	private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+
 	private final List<Icon> availableIcons;
 
 	public AccountConverter(List<Icon> availableIcons)
@@ -18,7 +20,7 @@ public class AccountConverter implements Converter<Account, BackupAccount_v11>
 		this.availableIcons = availableIcons;
 	}
 
-	public Account convertToInternalForm(BackupAccount_v11 backupAccount)
+	public Account convertToInternalForm(BackupAccount_v12 backupAccount)
 	{
 		if(backupAccount == null)
 		{
@@ -35,45 +37,29 @@ public class AccountConverter implements Converter<Account, BackupAccount_v11>
 		account.setType(backupAccount.getType());
 		account.setIconReference(getItemById(availableIcons, backupAccount.getIconReferenceID()));
 
-		final String endDateString = backupAccount.getEndDate();
-		if(endDateString == null)
-		{
-			account.setEndDate(null);
-		}
-		else
-		{
-			final LocalDate date = LocalDate.parse(endDateString, DateTimeFormatter.ofPattern("yyyy-MM-dd"));
-			account.setEndDate(date);
-		}
+		account.setStartDate(parseDate(backupAccount.getStartDate()));
+		account.setEndDate(parseDate(backupAccount.getEndDate()));
 
 		return account;
 	}
 
 	@Override
-	public BackupAccount_v11 convertToExternalForm(Account internalAccount)
+	public BackupAccount_v12 convertToExternalForm(Account internalAccount)
 	{
 		if(internalAccount == null)
 		{
 			return null;
 		}
 
-		final BackupAccount_v11 account = new BackupAccount_v11();
+		final BackupAccount_v12 account = new BackupAccount_v12();
 		account.setID(internalAccount.getID());
 		account.setName(internalAccount.getName());
 		account.setDescription(internalAccount.getDescription());
 		account.setAccountState(internalAccount.getAccountState());
 		account.setType(internalAccount.getType());
 
-		final LocalDate endDate = internalAccount.getEndDate();
-		if(endDate == null)
-		{
-			account.setEndDate(null);
-		}
-		else
-		{
-			account.setEndDate(internalAccount.getEndDate().format(DateTimeFormatter.ofPattern("yyyy-MM-dd")));
-
-		}
+		account.setStartDate(formatDate(internalAccount.getStartDate()));
+		account.setEndDate(formatDate(internalAccount.getEndDate()));
 
 		final Icon icon = internalAccount.getIconReference();
 		if(icon != null)
@@ -81,5 +67,25 @@ public class AccountConverter implements Converter<Account, BackupAccount_v11>
 			account.setIconReferenceID(icon.getID());
 		}
 		return account;
+	}
+
+	private static LocalDate parseDate(String dateString)
+	{
+		if(dateString == null)
+		{
+			return null;
+		}
+
+		return LocalDate.parse(dateString, DATE_FORMATTER);
+	}
+
+	private static String formatDate(LocalDate date)
+	{
+		if(date == null)
+		{
+			return null;
+		}
+
+		return date.format(DATE_FORMATTER);
 	}
 }
