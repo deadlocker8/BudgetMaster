@@ -22,6 +22,7 @@ public class Strings
 	//WARNING
 	public static final String WARNING_EMPTY_CATEGORY_NAME = "warning.empty.category.name";
 	public static final String WARNING_EMPTY_ACCOUNT_NAME = "warning.empty.account.name";
+	public static final String WARNING_ACCOUNT_START_DATE_AFTER_END_DATE = "warning.account.startDate.after.endDate";
 	public static final String WARNING_EMPTY_CATEGORY_COLOR = "warning.empty.category.color";
 	public static final String WARNING_EMPTY_TRANSACTION_NAME = "warning.empty.transaction.name";
 	public static final String WARNING_TRANSACTION_AMOUNT = "warning.transaction.amount";

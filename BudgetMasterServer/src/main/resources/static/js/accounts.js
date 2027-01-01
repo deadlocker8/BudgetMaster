@@ -23,32 +23,44 @@ $(document).ready(function()
 
     if($(".datepicker").length)
     {
-        M.Datepicker.init(document.getElementById('account-datepicker'), {
-            firstDay: 1,
-            showClearBtn: true,
-            defaultDate: startDate,
-            autoClose: true,
-
-            i18n: {
-                // Strings and translations
-                months: monthNames,
-                monthsShort: monthNamesShort,
-                weekdays: weekDays,
-                weekdaysShort: weekDaysShort,
-                weekdaysAbbrev: weekDaysLetters,
-
-                // Buttons
-                cancel: buttonCancel,
-                done: buttonClose,
-
-                // Accessibility labels
-                labelMonthNext: '>',
-                labelMonthPrev: '<'
-            },
-
-            // Formats
-            format: 'dd.mm.yyyy',
-            formatSubmit: 'dd.mm.yyyy',
-        });
+        initAccountDatePicker('account-start-datepicker', startDatePickerDefault);
+        initAccountDatePicker('account-datepicker', startDate);
     }
 });
+
+function initAccountDatePicker(elementId, defaultDate)
+{
+    let element = document.getElementById(elementId);
+    if(element === null)
+    {
+        return;
+    }
+
+    M.Datepicker.init(element, {
+        firstDay: 1,
+        showClearBtn: true,
+        defaultDate: defaultDate,
+        autoClose: true,
+
+        i18n: {
+            // Strings and translations
+            months: monthNames,
+            monthsShort: monthNamesShort,
+            weekdays: weekDays,
+            weekdaysShort: weekDaysShort,
+            weekdaysAbbrev: weekDaysLetters,
+
+            // Buttons
+            cancel: buttonCancel,
+            done: buttonClose,
+
+            // Accessibility labels
+            labelMonthNext: '>',
+            labelMonthPrev: '<'
+        },
+
+        // Formats
+        format: 'dd.mm.yyyy',
+        formatSubmit: 'dd.mm.yyyy',
+    });
+}

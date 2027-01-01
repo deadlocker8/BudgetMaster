@@ -53,6 +53,10 @@ public class Account implements ProvidesID, Iconizable
 
 	@DateTimeFormat(pattern = "dd.MM.yyyy")
 	@Expose
+	private LocalDate startDate;
+
+	@DateTimeFormat(pattern = "dd.MM.yyyy")
+	@Expose
 	private LocalDate endDate;
 
 	public Account(String name, String description, AccountType type, Icon iconReference, LocalDate endDate)
@@ -156,6 +160,16 @@ public class Account implements ProvidesID, Iconizable
 		this.description = description;
 	}
 
+	public LocalDate getStartDate()
+	{
+		return startDate;
+	}
+
+	public void setStartDate(LocalDate startDate)
+	{
+		this.startDate = startDate;
+	}
+
 	public LocalDate getEndDate()
 	{
 		return endDate;
@@ -230,6 +244,7 @@ public class Account implements ProvidesID, Iconizable
 				", type=" + type +
 				", iconReference=" + iconReference +
 				", description='" + description + '\'' +
+				", startDate=" + startDate +
 				", endDate=" + endDate +
 				'}';
 	}
@@ -248,12 +263,13 @@ public class Account implements ProvidesID, Iconizable
 				Objects.equals(iconReference, account.iconReference) &&
 				type == account.type &&
 				Objects.equals(description, account.description) &&
+				Objects.equals(startDate, account.startDate) &&
 				Objects.equals(endDate, account.endDate);
 	}
 
 	@Override
 	public int hashCode()
 	{
-		return Objects.hash(ID, name, description, isSelected, isDefault, accountState, iconReference, type, endDate);
+		return Objects.hash(ID, name, description, isSelected, isDefault, accountState, iconReference, type, startDate, endDate);
 	}
 }

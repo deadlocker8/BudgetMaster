@@ -298,6 +298,7 @@ public class AccountService implements Resettable, AccessAllEntities<Account>, A
 		existingAccount.setIconReference(newAccount.getIconReference());
 		existingAccount.setType(AccountType.CUSTOM);
 		existingAccount.setAccountState(newAccount.getAccountState());
+		existingAccount.setStartDate(newAccount.getStartDate());
 		existingAccount.setEndDate(newAccount.getEndDate());
 		accountRepository.save(existingAccount);
 

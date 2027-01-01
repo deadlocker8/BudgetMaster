@@ -78,6 +78,23 @@
                         </#if>
                         <@customSelectMacros.customAccountStateSelect "account-state-select-wrapper" "accountState" availableAccountStates selectedState "col s12 m12 l8 offset-l2" locale.getString("account.new.label.state") "account-state"/>
 
+                        <#-- start date -->
+                        <div class="row">
+                            <div class="input-field col s12 m12 l8 offset-l2">
+                                <#if account.getStartDate()??>
+                                    <#assign startDatePickerDefault = dateService.getLongDateString(account.getStartDate())/>
+                                    <#assign accountStartDate = dateService.getLongDateString(account.getStartDate())/>
+                                <#else>
+                                    <#assign startDatePickerDefault = dateService.getLongDateString(today)/>
+                                    <#assign accountStartDate = ""/>
+                                </#if>
+
+                                <i class="material-icons prefix">event</i>
+                                <input id="account-start-datepicker" type="text" name="startDate" <@validation.validation "startDate" "datepicker"/> value="${accountStartDate}">
+                                <label class="input-label" for="account-start-datepicker">${locale.getString("account.new.label.startDate")}</label>
+                            </div>
+                        </div>
+
                         <#-- end date -->
                         <div class="row">
                             <div class="input-field col s12 m12 l8 offset-l2">
@@ -98,6 +115,9 @@
                         <script>
                             startDate = "${startDate}".split(".");
                             startDate = new Date(startDate[2], startDate[1]-1, startDate[0]);
+
+                            startDatePickerDefault = "${startDatePickerDefault}".split(".");
+                            startDatePickerDefault = new Date(startDatePickerDefault[2], startDatePickerDefault[1]-1, startDatePickerDefault[0]);
                         </script>
 
                         <br>
