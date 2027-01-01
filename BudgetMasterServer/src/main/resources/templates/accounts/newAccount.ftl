@@ -112,12 +112,30 @@
                             </div>
                         </div>
 
+                        <#-- interest rate -->
+                        <div class="row">
+                            <div class="input-field col s12 m12 l8 offset-l2">
+                                <#if account.getInterestRate()??>
+                                    <#assign accountInterestRate = account.getInterestRate()?c/>
+                                <#else>
+                                    <#assign accountInterestRate = ""/>
+                                </#if>
+
+                                <i class="material-icons prefix">percent</i>
+                                <input id="account-interest-rate" type="text" <@validation.validation "interestRate"/> value="${accountInterestRate}">
+                                <label class="input-label" for="account-interest-rate">${locale.getString("account.new.label.interestRate")}</label>
+                                <input type="hidden" id="hidden-account-interest-rate" name="interestRate" value="${accountInterestRate}">
+                            </div>
+                        </div>
+
                         <script>
                             startDate = "${startDate}".split(".");
                             startDate = new Date(startDate[2], startDate[1]-1, startDate[0]);
 
                             startDatePickerDefault = "${startDatePickerDefault}".split(".");
                             startDatePickerDefault = new Date(startDatePickerDefault[2], startDatePickerDefault[1]-1, startDatePickerDefault[0]);
+
+                            interestRateValidationMessage = "${locale.getString("warning.account.interestRate.format")}";
                         </script>
 
                         <br>
@@ -159,6 +177,7 @@
         <#import "../helpers/scripts.ftl" as scripts>
         <@scripts.scripts/>
         <script src="<@s.url '/webjars/vanilla-picker/dist/vanilla-picker.min.js'/>"></script>
+        <script src="<@s.url '/js/helpers.js'/>"></script>
         <script src="<@s.url '/js/accounts.js'/>"></script>
         <script src="<@s.url '/js/iconSelect.js'/>"></script>
         <script src="<@s.url '/js/fontColorPicker.js'/>"></script>

@@ -11,6 +11,9 @@ import java.time.LocalDate;
 
 public class AccountValidator implements Validator
 {
+	private static final double MIN_INTEREST_RATE = 0;
+	private static final double MAX_INTEREST_RATE = 100;
+
 	public boolean supports(Class clazz)
 	{
 		return Category.class.equals(clazz);
@@ -27,6 +30,12 @@ public class AccountValidator implements Validator
 			if(startDate != null && endDate != null && startDate.isAfter(endDate))
 			{
 				errors.rejectValue("startDate", Strings.WARNING_ACCOUNT_START_DATE_AFTER_END_DATE);
+			}
+
+			final Double interestRate = account.getInterestRate();
+			if(interestRate != null && (interestRate.isNaN() || interestRate < MIN_INTEREST_RATE || interestRate > MAX_INTEREST_RATE))
+			{
+				errors.rejectValue("interestRate", Strings.WARNING_ACCOUNT_INTEREST_RATE_RANGE);
 			}
 		}
 	}

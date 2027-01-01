@@ -59,6 +59,10 @@ public class Account implements ProvidesID, Iconizable
 	@Expose
 	private LocalDate endDate;
 
+	 // interest rate in percent per year
+	@Expose
+	private Double interestRate;
+
 	public Account(String name, String description, AccountType type, Icon iconReference, LocalDate endDate)
 	{
 		this.name = name;
@@ -180,6 +184,16 @@ public class Account implements ProvidesID, Iconizable
 		this.endDate = endDate;
 	}
 
+	public Double getInterestRate()
+	{
+		return interestRate;
+	}
+
+	public void setInterestRate(Double interestRate)
+	{
+		this.interestRate = interestRate;
+	}
+
 	@Override
 	public Icon getIconReference()
 	{
@@ -246,6 +260,7 @@ public class Account implements ProvidesID, Iconizable
 				", description='" + description + '\'' +
 				", startDate=" + startDate +
 				", endDate=" + endDate +
+				", interestRate=" + interestRate +
 				'}';
 	}
 
@@ -264,12 +279,13 @@ public class Account implements ProvidesID, Iconizable
 				type == account.type &&
 				Objects.equals(description, account.description) &&
 				Objects.equals(startDate, account.startDate) &&
-				Objects.equals(endDate, account.endDate);
+				Objects.equals(endDate, account.endDate) &&
+				Objects.equals(interestRate, account.interestRate);
 	}
 
 	@Override
 	public int hashCode()
 	{
-		return Objects.hash(ID, name, description, isSelected, isDefault, accountState, iconReference, type, startDate, endDate);
+		return Objects.hash(ID, name, description, isSelected, isDefault, accountState, iconReference, type, startDate, endDate, interestRate);
 	}
 }
