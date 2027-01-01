@@ -56,10 +56,10 @@ class AccountTest extends SeleniumTestBase
 				continue;
 			}
 
-			final String name = columns.get(4).getText();
+			final String name = columns.get(5).getText();
 			if(name.equals("zzzz"))
 			{
-				columns.get(6).findElements(By.tagName("a")).get(1).click();
+				columns.get(7).findElements(By.tagName("a")).get(1).click();
 
 				WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
 				wait.until(ExpectedConditions.textToBePresentInElementLocated(By.cssSelector(".modal-content h4"), "Delete Account"));
@@ -426,10 +426,10 @@ class AccountTest extends SeleniumTestBase
 		assertThat(icons).hasSize(numberOfVisibleIcons);
 
 		// name
-		assertThat(columns.get(4)).hasFieldOrPropertyWithValue("text", name);
+		assertThat(columns.get(5)).hasFieldOrPropertyWithValue("text", name);
 
 		// description
-		assertThat(columns.get(5)).hasFieldOrPropertyWithValue("text", description);
+		assertThat(columns.get(6)).hasFieldOrPropertyWithValue("text", description);
 	}
 
 	private void setAccountState(int accountID, AccountState accountState)

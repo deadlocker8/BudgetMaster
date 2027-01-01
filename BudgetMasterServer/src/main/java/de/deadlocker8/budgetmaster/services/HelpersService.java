@@ -27,7 +27,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import java.math.RoundingMode;
 import java.text.DecimalFormatSymbols;
+import java.text.NumberFormat;
 import java.text.MessageFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -245,6 +247,23 @@ public class HelpersService
 	public char getGroupingSeparator()
 	{
 		return new DecimalFormatSymbols(settingsService.getSettings().getLanguage().getLocale()).getGroupingSeparator();
+	}
+
+	/**
+	 * Formats the interest rate according to the selected language (e.g. "3,25" or "3.25"), rounded to at most two decimals.
+	 */
+	public String getInterestRateString(Double interestRate)
+	{
+		if(interestRate == null)
+		{
+			return "";
+		}
+
+		final NumberFormat format = NumberFormat.getNumberInstance(settingsService.getSettings().getLanguage().getLocale());
+		format.setGroupingUsed(false);
+		format.setMaximumFractionDigits(2);
+		format.setRoundingMode(RoundingMode.HALF_UP);
+		return format.format(interestRate);
 	}
 
 	public AccountEndDateReminderData getAccountEndDateReminderData()

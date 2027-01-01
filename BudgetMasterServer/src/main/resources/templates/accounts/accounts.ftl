@@ -82,6 +82,21 @@
                                             </div>
                                         </th>
                                         <th>
+                                            <div>${locale.getString("account.new.label.interestRate")}</div>
+                                            <div>
+                                                <label>
+                                                    <input type="checkbox" name="includeWithInterestRate" <#if accountsFilterConfiguration?? && accountsFilterConfiguration.includeWithInterestRate>checked</#if>/>
+                                                    <span><i class="fas fa-percent placeholder-icon-right"></i>${locale.getString("account.label.endDate.with")}</span>
+                                                </label>
+                                            </div>
+                                            <div>
+                                                <label>
+                                                    <input type="checkbox" name="includeWithoutInterestRate" <#if accountsFilterConfiguration?? && accountsFilterConfiguration.includeWithoutInterestRate>checked</#if>/>
+                                                    <span><i class="fas fa-percent placeholder-icon-right"></i>${locale.getString("account.label.endDate.without")}</span>
+                                                </label>
+                                            </div>
+                                        </th>
+                                        <th>
                                             <div>${locale.getString("account.new.label.name")}</div>
                                             <div class="input-field">
                                                 <input type="text" name="name" value="<#if accountsFilterConfiguration??>${accountsFilterConfiguration.name}</#if>"/>
@@ -127,6 +142,13 @@
                                             <td>
                                                 <#if account.getEndDate()??>
                                                     <i class="fas fa-bell placeholder-icon-right"></i> ${dateService.getDateStringNormal(account.getEndDate())}
+                                                <#else>
+                                                    <div class="placeholder-icon"></div>
+                                                </#if>
+                                            </td>
+                                            <td>
+                                                <#if account.getInterestRate()??>
+                                                    <i class="fas fa-percent placeholder-icon-right"></i> ${helpers.getInterestRateString(account.getInterestRate())} %
                                                 <#else>
                                                     <div class="placeholder-icon"></div>
                                                 </#if>
