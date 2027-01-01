@@ -21,7 +21,10 @@
 
                 <@header.content>
                     <br>
-                    <div class="center-align"><@header.buttonLink url='/accounts/newAccount' icon='add' localizationKey='title.account.new' id='button-new-account'/></div>
+                    <div class="center-align">
+                        <@header.buttonLink url='/accounts/newAccount' icon='add' localizationKey='title.account.new' id='button-new-account'/>
+                        <@header.buttonLink url='/accounts/timeline' icon='date_range' localizationKey='account.timeline.title' id='button-account-timeline'/>
+                    </div>
                     <br>
                     <div class="container account-container">
                         <form name="AccountsFilter" action="<@s.url '/accounts/applyFilter'/>" method="post">

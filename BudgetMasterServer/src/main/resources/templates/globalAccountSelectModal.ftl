@@ -44,7 +44,7 @@
                                     <#assign remainingDays=account.getRemainingDays()/>
                                     <#if remainingDays <= 0>
                                         <i class="fas fa-bell text-red tooltipped" data-position="right" data-tooltip="${locale.getString("account.tooltip.endDate.done", remainingDays?abs)}"></i>
-                                    <#elseif remainingDays <= 30>
+                                    <#elseif remainingDays <= static["de.deadlocker8.budgetmaster.services.HelpersService"].ENDS_SOON_THRESHOLD_IN_DAYS>
                                         <i class="fas fa-bell text-yellow tooltipped" data-position="right" data-tooltip="${locale.getString("account.tooltip.endDate.soon", remainingDays)}"></i>
                                     </#if>
                                 </#if>

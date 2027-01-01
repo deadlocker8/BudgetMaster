@@ -1,8 +1,13 @@
 package de.deadlocker8.budgetmaster.accounts;
 
+import com.google.gson.Gson;
 import de.deadlocker8.budgetmaster.controller.BaseController;
 import de.deadlocker8.budgetmaster.icon.IconService;
+import de.deadlocker8.budgetmaster.services.CurrencyService;
+import de.deadlocker8.budgetmaster.services.DateService;
+import de.deadlocker8.budgetmaster.services.HelpersService;
 import de.deadlocker8.budgetmaster.settings.SettingsService;
+import de.deadlocker8.budgetmaster.utils.DateHelper;
 import de.deadlocker8.budgetmaster.utils.FontAwesomeIcons;
 import de.deadlocker8.budgetmaster.utils.Mappings;
 import de.deadlocker8.budgetmaster.utils.ResourceNotFoundException;
@@ -23,7 +28,11 @@ import org.springframework.web.context.request.WebRequest;
 
 import java.text.MessageFormat;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 
 
@@ -44,6 +53,10 @@ public class AccountController extends BaseController
 		public static final String NOTIFICATIONS = "notifications";
 		public static final String TODAY = "today";
 		public static final String FILTER_CONFIGURATION = "accountsFilterConfiguration";
+		public static final String TIMELINE_ROWS = "timelineRows";
+		public static final String TIMELINE_CHART_DATA = "timelineChartData";
+		public static final String TIMELINE_NUMBER_OF_ACTIVE = "timelineNumberOfActive";
+		public static final String TIMELINE_TOTAL_ACTIVE_AMOUNT = "timelineTotalActiveAmount";
 	}
 
 	private static class ReturnValues
@@ -54,6 +67,7 @@ public class AccountController extends BaseController
 		public static final String DELETE_ENTITY = "accounts/deleteAccountModal";
 		public static final String SETTINGS = "redirect:/settings";
 		public static final String GLOBAL_ACCOUNT_SELECT_MODAL = "globalAccountSelectModal";
+		public static final String TIMELINE = "accounts/timeline";
 	}
 
 	private static final String ACCOUNT_SELECTED_INDICATOR = "accountSelected=1";
@@ -61,13 +75,97 @@ public class AccountController extends BaseController
 	private final AccountService accountService;
 	private final IconService iconService;
 	private final SettingsService settingsService;
+	private final AccountTimelineService accountTimelineService;
+	private final CurrencyService currencyService;
+	private final DateService dateService;
+	private final HelpersService helpersService;
 
 	@Autowired
-	public AccountController(AccountService accountService, IconService iconService, SettingsService settingsService)
+	public AccountController(AccountService accountService, IconService iconService, SettingsService settingsService, AccountTimelineService accountTimelineService, CurrencyService currencyService, DateService dateService, HelpersService helpersService)
 	{
 		this.accountService = accountService;
 		this.iconService = iconService;
 		this.settingsService = settingsService;
+		this.accountTimelineService = accountTimelineService;
+		this.currencyService = currencyService;
+		this.dateService = dateService;
+		this.helpersService = helpersService;
+	}
+
+	@GetMapping("/timeline")
+	public String timeline(Model model)
+	{
+		final LocalDate today = DateHelper.getCurrentDate();
+		final List<AccountTimelineEntry> entries = accountTimelineService.getEntries(today);
+		final List<AccountTimelineRow> rows = entries.stream()
+				.map(this::createTimelineRow)
+				.toList();
+
+		final List<AccountTimelineEntry> activeEntries = entries.stream()
+				.filter(entry -> entry.status().isActive())
+				.toList();
+		final int totalActiveAmount = activeEntries.stream()
+				.map(AccountTimelineEntry::initialAmount)
+				.filter(Objects::nonNull)
+				.mapToInt(Integer::intValue)
+				.sum();
+
+		model.addAttribute(ModelAttributes.TIMELINE_ROWS, rows);
+		model.addAttribute(ModelAttributes.TIMELINE_NUMBER_OF_ACTIVE, activeEntries.size());
+		model.addAttribute(ModelAttributes.TIMELINE_TOTAL_ACTIVE_AMOUNT, currencyService.getCurrencyString(totalActiveAmount));
+		model.addAttribute(ModelAttributes.TIMELINE_CHART_DATA, createTimelineChartData(rows));
+		model.addAttribute(ModelAttributes.TODAY, today);
+		return ReturnValues.TIMELINE;
+	}
+
+	private AccountTimelineRow createTimelineRow(AccountTimelineEntry entry)
+	{
+		final Account account = entry.account();
+
+		final String amount = entry.initialAmount() == null ? "" : currencyService.getCurrencyString(entry.initialAmount().intValue());
+		final String interestRate = account.getInterestRate() == null ? "" : helpersService.getInterestRateString(account.getInterestRate()) + " %";
+		final String expectedInterest = entry.expectedInterest() == null ? "" : currencyService.getCurrencyString(entry.expectedInterest() / 100.0);
+
+		return new AccountTimelineRow(account.getName(),
+				amount,
+				interestRate,
+				dateService.getDateStringNormal(account.getStartDate()),
+				dateService.getDateStringNormal(account.getEndDate()),
+				account.getStartDate().toString(),
+				account.getEndDate().toString(),
+				entry.status(),
+				expectedInterest);
+	}
+
+	private String createTimelineChartData(List<AccountTimelineRow> rows)
+	{
+		final List<Map<String, String>> chartData = new ArrayList<>();
+		for(AccountTimelineRow row : rows)
+		{
+			final List<String> labelParts = new ArrayList<>();
+			labelParts.add(row.name());
+			labelParts.add(MessageFormat.format("{0} - {1}", row.startDate(), row.endDate()));
+			if(!row.amount().isEmpty())
+			{
+				labelParts.add(row.amount());
+			}
+			if(!row.interestRate().isEmpty())
+			{
+				labelParts.add(row.interestRate());
+			}
+
+			final Map<String, String> item = new HashMap<>();
+			item.put("name", row.name());
+			item.put("start", row.startDateIso());
+			item.put("end", row.endDateIso());
+			item.put("label", String.join(" | ", labelParts));
+			item.put("hoverText", String.join("<br>", labelParts) + "<br>" + Localization.getString(row.status().getLocalizationKey()));
+			item.put("colorVariable", row.status().getColorVariable());
+			item.put("fontColor", row.status().getFontColor());
+			chartData.add(item);
+		}
+
+		return new Gson().toJson(chartData);
 	}
 
 	@GetMapping(value = "/{ID}/select")

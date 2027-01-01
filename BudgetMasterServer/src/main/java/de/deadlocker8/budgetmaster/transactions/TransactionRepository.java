@@ -10,6 +10,7 @@ import org.springframework.data.jpa.repository.Query;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 
 public interface TransactionRepository extends JpaRepository<Transaction, Integer>, JpaSpecificationExecutor<Transaction>
@@ -19,6 +20,8 @@ public interface TransactionRepository extends JpaRepository<Transaction, Intege
 	List<Transaction> findAllByDateBetweenOrderByDateDesc(LocalDate startDate, LocalDate endDate);
 
 	List<Transaction> findAllByAccount(Account account);
+
+	Optional<Transaction> findFirstByAccountOrTransferAccountOrderByDateAsc(Account account, Account transferAccount);
 
 	Long countByCategory(Category category);
 

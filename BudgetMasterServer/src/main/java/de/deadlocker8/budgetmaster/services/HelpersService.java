@@ -40,6 +40,11 @@ import java.util.stream.Collectors;
 @Service
 public class HelpersService
 {
+	/**
+	 * Accounts reaching their end date within this number of days are considered to end soon.
+	 */
+	public static final int ENDS_SOON_THRESHOLD_IN_DAYS = 30;
+
 	@Autowired
 	private SettingsService settingsService;
 
@@ -279,7 +284,7 @@ public class HelpersService
 			final List<String> accountsWithEndDateSoon = accountRepository.findAll().stream()
 					.filter(account -> account.getEndDate() != null)
 					.filter(account -> account.getRemainingDays() > 0)
-					.filter(account -> account.getRemainingDays() <= 30)
+					.filter(account -> account.getRemainingDays() <= ENDS_SOON_THRESHOLD_IN_DAYS)
 					.map(account -> MessageFormat.format("{0} ({1})", account.getName(), account.getEndDate().format(DateTimeFormatter.ofPattern("dd.MM.yy"))))
 					.sorted()
 					.toList();

@@ -39,3 +39,22 @@
 .account-container th.vertical-align-middle {
     vertical-align: middle;
 }
+
+.account-timeline-summary-card {
+    padding: 8px 12px;
+    margin: 0.3rem 0;
+    font-size: 1.5rem;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.account-timeline-summary-value {
+    font-weight: bold;
+}
+
+.account-timeline-status {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    white-space: nowrap;
+}
