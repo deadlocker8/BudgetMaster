@@ -1,0 +1,118 @@
+{
+    "TYPE": "BUDGETMASTER_DATABASE",
+    "VERSION": 12,
+    "categories": [
+        {
+            "ID": 1,
+            "name": "No Category",
+            "color": "#FFFFFF",
+            "type": "NONE"
+        },
+        {
+            "ID": 2,
+            "name": "Rest",
+            "color": "#FFFF00",
+            "type": "REST"
+        }
+    ],
+    "accounts": [
+        {
+            "ID": 1,
+            "name": "Placeholder",
+            "description": "",
+            "accountState": "FULL_ACCESS",
+            "type": "ALL"
+        },
+        {
+            "ID": 2,
+            "name": "Checking account",
+            "description": "",
+            "accountState": "FULL_ACCESS",
+            "type": "CUSTOM"
+        },
+        {
+            "ID": 3,
+            "name": "Ended deposit",
+            "description": "",
+            "accountState": "FULL_ACCESS",
+            "type": "CUSTOM",
+            "startDate": "2020-01-01",
+            "endDate": "2021-01-01",
+            "interestRate": 1.5
+        },
+        {
+            "ID": 4,
+            "name": "Running deposit",
+            "description": "",
+            "accountState": "FULL_ACCESS",
+            "type": "CUSTOM",
+            "startDate": "2020-01-01",
+            "endDate": "2099-12-31",
+            "interestRate": 2.5
+        },
+        {
+            "ID": 5,
+            "name": "Planned deposit",
+            "description": "",
+            "accountState": "FULL_ACCESS",
+            "type": "CUSTOM",
+            "startDate": "2098-01-01",
+            "endDate": "2099-01-01"
+        },
+        {
+            "ID": 6,
+            "name": "Hidden deposit",
+            "description": "",
+            "accountState": "HIDDEN",
+            "type": "CUSTOM",
+            "startDate": "2020-01-01",
+            "endDate": "2099-12-31",
+            "interestRate": 3.0
+        }
+    ],
+    "transactions": [
+        {
+            "ID": 1,
+            "amount": 500000,
+            "isExpenditure": false,
+            "date": "2020-01-01",
+            "accountID": 3,
+            "categoryID": 1,
+            "name": "Initial deposit",
+            "description": "",
+            "tags": []
+        },
+        {
+            "ID": 2,
+            "amount": -1000000,
+            "isExpenditure": true,
+            "date": "2020-01-01",
+            "accountID": 2,
+            "categoryID": 1,
+            "name": "Transfer to deposit",
+            "description": "",
+            "tags": [],
+            "transferAccountID": 4
+        }
+    ],
+    "templateGroups": [],
+    "templates": [],
+    "charts": [],
+    "images": [],
+    "icons": [],
+    "transactionNameKeywords": [],
+    "csvImportSettings": [
+        {
+            "separator": ";",
+            "encoding": "UTF-8",
+            "numberOfLinesToSkip": 1,
+            "columnDate": 1,
+            "datePattern": "dd.MM.yyyy",
+            "columnName": 2,
+            "columnAmount": 3,
+            "decimalSeparator": ".",
+            "groupingSeparator": ",",
+            "columnDescription": 2
+        }
+    ]
+}
