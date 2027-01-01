@@ -10,7 +10,7 @@ public enum AccountTimelineStatus
 	PLANNED("account.timeline.status.planned", "--color-blue", "#FFFFFF"),
 	RUNNING("account.timeline.status.running", "--color-green", "#FFFFFF"),
 	ENDS_SOON("account.timeline.status.endsSoon", "--color-yellow", "#212121"),
-	ENDED("account.timeline.status.ended", "--color-grey", "#FFFFFF");
+	ENDED("account.timeline.status.ended", "--color-grey", "#212121");
 
 	private final String localizationKey;
 	private final String colorVariable;
