@@ -8,6 +8,8 @@ import de.deadlocker8.budgetmaster.database.DatabaseParser_v11;
 import de.deadlocker8.budgetmaster.database.model.v10.BackupCsvImportSettings_v10;
 import de.deadlocker8.budgetmaster.database.model.v11.BackupAccount_v11;
 import de.deadlocker8.budgetmaster.database.model.v11.BackupDatabase_v11;
+import de.deadlocker8.budgetmaster.database.model.v12.BackupAccount_v12;
+import de.deadlocker8.budgetmaster.database.model.v12.BackupDatabase_v12;
 import de.deadlocker8.budgetmaster.database.model.v4.BackupRepeatingEndOption_v4;
 import de.deadlocker8.budgetmaster.database.model.v4.BackupRepeatingModifier_v4;
 import de.deadlocker8.budgetmaster.database.model.v4.BackupRepeatingOption_v4;
@@ -101,6 +103,27 @@ class DatabaseParser_v11Test
 				.contains(account);
 		assertThat(database.getAccounts().get(2).getIconReferenceID())
 				.isOne();
+	}
+
+	@Test
+	void test_upgrade_accounts() throws URISyntaxException, IOException
+	{
+		String json = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource("DatabaseParser_v11Test.json").toURI())));
+		DatabaseParser_v11 parser = new DatabaseParser_v11(json);
+		BackupDatabase_v11 database = parser.parseDatabaseFromJSON();
+
+		final BackupDatabase_v12 upgradedDatabase = (BackupDatabase_v12) database.upgrade();
+
+		final BackupAccount_v12 account = new BackupAccount_v12(3, "Second Account", "Lorem Ipsum", AccountState.FULL_ACCESS, AccountType.CUSTOM, 1, null, "2024-07-02", null);
+
+		assertThat(upgradedDatabase.getVersion()).isEqualTo(12);
+		assertThat(upgradedDatabase.getAccounts()).hasSize(3)
+				.contains(account);
+		assertThat(upgradedDatabase.getAccounts())
+				.allSatisfy(upgradedAccount -> {
+					assertThat(upgradedAccount.getStartDate()).isNull();
+					assertThat(upgradedAccount.getInterestRate()).isNull();
+				});
 	}
 
 	@Test
